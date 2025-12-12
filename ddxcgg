@@ -1,0 +1,23 @@
+# WhatsApp AI Auto-Reply (example)
+
+This sample shows a minimal Express server that receives WhatsApp Cloud API webhooks and replies with either rules-based messages or AI-generated replies via OpenAI.
+
+Setup:
+1. Create a Meta App and set up WhatsApp Cloud API (or use Twilio). Obtain:
+   - WhatsApp token (page access token)
+   - WhatsApp phone number ID
+   - Set your webhook URL and verify token in the app settings
+
+2. Create an OpenAI API key (or other LLM provider).
+
+3. Copy `.env.example` to `.env` and fill the values.
+
+4. Install and run:
+   - npm install
+   - npm start
+
+5. Expose your server to the internet (ngrok or a hosted server) and register the webhook URL with Meta/Twilio.
+
+Notes:
+- For production, add persistent conversation storage, rate limiting, retry/backoff, templating for pre-approved messages, and human agent handoff queues.
+- Always follow WhatsApp policies and obtain user opt-in.
